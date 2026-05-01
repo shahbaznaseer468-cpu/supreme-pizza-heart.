@@ -1,0 +1,2267 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Supreme Pizza Heart - Bahawalpur</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #e74c3c;
+            --primary-dark: #c0392b;
+            --secondary: #2c3e50;
+            --accent: #f39c12;
+            --light: #ecf0f1;
+            --dark: #1a1a1a;
+            --success: #27ae60;
+            --whatsapp: #25d366;
+            --instagram: #e4405f;
+            --copy: #3498db;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            -webkit-tap-highlight-color: transparent;
+            touch-action: manipulation;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%);
+            background-attachment: fixed;
+            min-height: 100vh;
+            overflow-x: hidden;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        .bg-pattern {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: 
+                radial-gradient(circle at 20% 50%, rgba(231, 76, 60, 0.1) 0%, transparent 50%),
+                radial-gradient(circle at 80% 80%, rgba(243, 156, 18, 0.1) 0%, transparent 50%);
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        header {
+            background: rgba(26, 26, 46, 0.95);
+            backdrop-filter: blur(20px);
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 4px 30px rgba(0,0,0,0.3);
+            border-bottom: 2px solid var(--primary);
+        }
+
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0.8rem 5%;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .logo {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--primary);
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            transition: transform 0.3s;
+        }
+
+        .logo:hover {
+            transform: scale(1.05);
+        }
+
+        .logo i {
+            font-size: 1.8rem;
+            animation: heartbeat 1.5s infinite;
+        }
+
+        @keyframes heartbeat {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.15); }
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 1.5rem;
+            list-style: none;
+            align-items: center;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--light);
+            font-weight: 500;
+            transition: all 0.3s;
+            font-size: 0.95rem;
+        }
+
+        .nav-links a:hover {
+            color: var(--primary);
+            transform: translateY(-2px);
+        }
+
+        .mobile-menu-btn {
+            display: none;
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            color: var(--light);
+            cursor: pointer;
+            z-index: 1001;
+            padding: 0.5rem;
+        }
+
+        .currency-selector {
+            padding: 0.4rem 0.8rem;
+            border: 2px solid var(--primary);
+            border-radius: 25px;
+            background: rgba(255,255,255,0.1);
+            color: var(--light);
+            font-weight: 600;
+            cursor: pointer;
+            font-size: 0.85rem;
+            transition: all 0.3s;
+        }
+
+        .currency-selector:hover {
+            background: var(--primary);
+            color: white;
+            transform: scale(1.05);
+        }
+
+        .cart-icon {
+            position: relative;
+            cursor: pointer;
+            font-size: 1.4rem;
+            color: var(--light);
+            transition: all 0.3s;
+            background: rgba(231, 76, 60, 0.2);
+            width: 45px;
+            height: 45px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .cart-icon:hover {
+            background: var(--primary);
+            color: white;
+            transform: scale(1.1) rotate(10deg);
+        }
+
+        .cart-count {
+            position: absolute;
+            top: -5px;
+            right: -5px;
+            background: var(--accent);
+            color: white;
+            border-radius: 50%;
+            width: 22px;
+            height: 22px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.75rem;
+            font-weight: 700;
+            animation: pulse 2s infinite;
+            box-shadow: 0 2px 10px rgba(243, 156, 18, 0.4);
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+            100% { transform: scale(1); }
+        }
+
+        .hero {
+            margin-top: 70px;
+            min-height: 70vh;
+            background: linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.7)), 
+                        url('https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?w=1600') center/cover;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            color: white;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 1;
+            animation: fadeInUp 1s ease;
+            padding: 2rem;
+        }
+
+        .hero h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: 3.5rem;
+            margin-bottom: 1rem;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+            animation: slideInDown 1s ease;
+            color: var(--primary);
+        }
+
+        .hero p {
+            font-size: 1.3rem;
+            margin-bottom: 2rem;
+            opacity: 0.9;
+            animation: fadeIn 1.5s ease;
+        }
+
+        @keyframes slideInDown {
+            from { transform: translateY(-50px); opacity: 0; }
+            to { transform: translateY(0); opacity: 1; }
+        }
+
+        .cta-btn {
+            background: linear-gradient(45deg, var(--primary), var(--primary-dark));
+            color: white;
+            padding: 1rem 2.5rem;
+            border: none;
+            border-radius: 50px;
+            font-size: 1.1rem;
+            cursor: pointer;
+            transition: all 0.3s;
+            text-decoration: none;
+            display: inline-block;
+            font-weight: 600;
+            box-shadow: 0 10px 30px rgba(231, 76, 60, 0.4);
+            position: relative;
+            overflow: hidden;
+            animation: fadeInUp 1s ease 0.5s both;
+            -webkit-touch-callout: none;
+            user-select: none;
+        }
+
+        .cta-btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.4), transparent);
+            transition: 0.5s;
+        }
+
+        .cta-btn:hover::before {
+            left: 100%;
+        }
+
+        .cta-btn:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 40px rgba(231, 76, 60, 0.6);
+        }
+
+        .cta-btn:active {
+            transform: scale(0.95);
+        }
+
+        .location-bar {
+            background: rgba(231, 76, 60, 0.95);
+            color: white;
+            padding: 1rem;
+            text-align: center;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 1rem;
+            flex-wrap: wrap;
+            backdrop-filter: blur(10px);
+            position: relative;
+            z-index: 10;
+            font-weight: 600;
+        }
+
+        .location-bar a {
+            color: white;
+            text-decoration: none;
+            font-weight: 600;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            transition: all 0.3s;
+            padding: 0.5rem 1rem;
+            background: rgba(255,255,255,0.2);
+            border-radius: 25px;
+        }
+
+        .location-bar a:hover {
+            background: white;
+            color: var(--primary);
+            transform: scale(1.05);
+        }
+
+        .menu-section {
+            padding: 4rem 5%;
+            max-width: 1400px;
+            margin: 0 auto;
+            position: relative;
+            z-index: 10;
+        }
+
+        .section-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.5rem;
+            text-align: center;
+            margin-bottom: 1rem;
+            color: white;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+            animation: fadeIn 1s ease;
+        }
+
+        .section-subtitle {
+            text-align: center;
+            color: rgba(255,255,255,0.9);
+            margin-bottom: 3rem;
+            font-size: 1.1rem;
+        }
+
+        .search-container {
+            max-width: 600px;
+            margin: 0 auto 2rem auto;
+            position: relative;
+        }
+
+        .search-input {
+            width: 100%;
+            padding: 1rem 1.5rem 1rem 3rem;
+            border: 2px solid rgba(255,255,255,0.3);
+            border-radius: 50px;
+            background: rgba(255,255,255,0.1);
+            backdrop-filter: blur(10px);
+            color: white;
+            font-size: 1rem;
+            font-family: 'Poppins', sans-serif;
+            transition: all 0.3s;
+        }
+
+        .search-input::placeholder {
+            color: rgba(255,255,255,0.6);
+        }
+
+        .search-input:focus {
+            outline: none;
+            border-color: var(--primary);
+            background: rgba(255,255,255,0.15);
+            box-shadow: 0 0 20px rgba(231, 76, 60, 0.3);
+        }
+
+        .search-icon {
+            position: absolute;
+            left: 1.2rem;
+            top: 50%;
+            transform: translateY(-50%);
+            color: rgba(255,255,255,0.6);
+            font-size: 1.1rem;
+        }
+
+        .category-filter {
+            display: flex;
+            justify-content: center;
+            gap: 0.8rem;
+            margin-bottom: 3rem;
+            flex-wrap: wrap;
+        }
+
+        .category-btn {
+            padding: 0.8rem 1.5rem;
+            border: 2px solid rgba(255,255,255,0.3);
+            background: rgba(255,255,255,0.1);
+            color: white;
+            border-radius: 25px;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-weight: 600;
+            backdrop-filter: blur(10px);
+            -webkit-touch-callout: none;
+            user-select: none;
+            font-size: 0.9rem;
+        }
+
+        .category-btn.active, .category-btn:hover {
+            background: var(--primary);
+            border-color: var(--primary);
+            transform: translateY(-3px);
+            box-shadow: 0 10px 20px rgba(231, 76, 60, 0.3);
+        }
+
+        .category-btn:active {
+            transform: scale(0.95);
+        }
+
+        /* DEALS SECTION - NO IMAGES */
+        .deals-section {
+            background: rgba(255,255,255,0.05);
+            border-radius: 20px;
+            padding: 2rem;
+            margin-bottom: 3rem;
+            border: 2px solid rgba(243, 156, 18, 0.3);
+            backdrop-filter: blur(10px);
+        }
+
+        .deals-section h3 {
+            color: var(--accent);
+            font-size: 1.8rem;
+            margin-bottom: 1.5rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .deal-card {
+            background: rgba(255,255,255,0.95);
+            border-radius: 15px;
+            padding: 1.5rem;
+            margin-bottom: 1rem;
+            transition: all 0.3s;
+            border-left: 5px solid var(--accent);
+        }
+
+        .deal-card:hover {
+            transform: translateX(10px);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+        }
+
+        .deal-card h4 {
+            color: var(--secondary);
+            font-size: 1.3rem;
+            margin-bottom: 0.5rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .deal-price {
+            color: var(--primary);
+            font-weight: 700;
+            font-size: 1.4rem;
+        }
+
+        .deal-items {
+            color: #666;
+            font-size: 0.95rem;
+            margin-bottom: 1rem;
+            line-height: 1.6;
+        }
+
+        .deal-add-btn {
+            width: 100%;
+            background: linear-gradient(45deg, var(--primary), var(--primary-dark));
+            color: white;
+            border: none;
+            padding: 0.8rem;
+            border-radius: 10px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+            font-size: 1rem;
+        }
+
+        .deal-add-btn:hover {
+            transform: scale(1.02);
+            box-shadow: 0 5px 20px rgba(231, 76, 60, 0.4);
+        }
+
+        .menu-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+            gap: 2rem;
+        }
+
+        .menu-item {
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            position: relative;
+            animation: fadeInUp 0.6s ease;
+        }
+
+        .menu-item:hover {
+            transform: translateY(-15px) scale(1.02);
+            box-shadow: 0 20px 50px rgba(0,0,0,0.3);
+        }
+
+        .menu-item-image {
+            height: 220px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .menu-item-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s;
+        }
+
+        .menu-item:hover .menu-item-image img {
+            transform: scale(1.15);
+        }
+
+        .menu-item-content {
+            padding: 1.5rem;
+        }
+
+        .menu-item-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: start;
+            margin-bottom: 0.5rem;
+        }
+
+        .menu-item h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.3rem;
+            color: var(--secondary);
+            margin-bottom: 0.3rem;
+        }
+
+        .price-container {
+            text-align: right;
+        }
+
+        .current-price {
+            font-size: 1.4rem;
+            font-weight: 700;
+            color: var(--primary);
+        }
+
+        .menu-item p {
+            color: #666;
+            font-size: 0.9rem;
+            line-height: 1.5;
+            margin-bottom: 1rem;
+        }
+
+        .variant-selector {
+            display: flex;
+            gap: 0.5rem;
+            margin-bottom: 1rem;
+            flex-wrap: wrap;
+        }
+
+        .variant-btn {
+            padding: 0.4rem 0.8rem;
+            border: 2px solid #ddd;
+            background: white;
+            border-radius: 20px;
+            cursor: pointer;
+            font-size: 0.8rem;
+            font-weight: 600;
+            transition: all 0.3s;
+            color: var(--secondary);
+        }
+
+        .variant-btn.active {
+            background: var(--primary);
+            color: white;
+            border-color: var(--primary);
+        }
+
+        .variant-btn:hover {
+            border-color: var(--primary);
+            transform: scale(1.05);
+        }
+
+        .add-to-cart {
+            width: 100%;
+            background: linear-gradient(45deg, var(--primary), var(--primary-dark));
+            color: white;
+            border: none;
+            padding: 1rem;
+            border-radius: 10px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+            font-size: 1rem;
+            -webkit-touch-callout: none;
+            user-select: none;
+            position: relative;
+            z-index: 5;
+        }
+
+        .add-to-cart:hover {
+            transform: scale(1.05);
+            box-shadow: 0 5px 20px rgba(231, 76, 60, 0.4);
+        }
+
+        .add-to-cart:active {
+            transform: scale(0.95);
+        }
+
+        .view-cart-float {
+            position: fixed;
+            bottom: 20px;
+            left: 50%;
+            transform: translateX(-50%) translateY(200px);
+            background: linear-gradient(45deg, var(--success), #229954);
+            color: white;
+            padding: 1rem 2rem;
+            border-radius: 50px;
+            font-weight: 700;
+            font-size: 1rem;
+            cursor: pointer;
+            box-shadow: 0 10px 30px rgba(39, 174, 96, 0.4);
+            z-index: 999;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            border: 3px solid white;
+            -webkit-touch-callout: none;
+            user-select: none;
+            opacity: 0;
+        }
+
+        .view-cart-float.show {
+            transform: translateX(-50%) translateY(0);
+            opacity: 1;
+        }
+
+        .view-cart-float:hover {
+            transform: translateX(-50%) translateY(-5px);
+            box-shadow: 0 15px 40px rgba(39, 174, 96, 0.5);
+        }
+
+        .cart-sidebar {
+            position: fixed;
+            top: 0;
+            right: -100%;
+            width: 100%;
+            max-width: 420px;
+            height: 100vh;
+            height: 100dvh;
+            background: rgba(255, 255, 255, 0.98);
+            backdrop-filter: blur(20px);
+            box-shadow: -10px 0 40px rgba(0,0,0,0.2);
+            z-index: 2000;
+            transition: right 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+        }
+
+        .cart-sidebar.active {
+            right: 0;
+        }
+
+        .cart-header {
+            background: linear-gradient(135deg, var(--secondary), #34495e);
+            color: white;
+            padding: 1rem 1.5rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-shrink: 0;
+            position: relative;
+            z-index: 10;
+        }
+
+        .cart-header h2 {
+            font-family: 'Playfair Display', serif;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-size: 1.3rem;
+        }
+
+        .close-cart {
+            background: none;
+            border: none;
+            color: white;
+            font-size: 1.5rem;
+            cursor: pointer;
+            transition: transform 0.3s;
+            width: 44px;
+            height: 44px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            -webkit-touch-callout: none;
+            position: relative;
+            z-index: 11;
+        }
+
+        .close-cart:hover {
+            background: rgba(255,255,255,0.2);
+            transform: rotate(90deg);
+        }
+
+        .cart-items {
+            flex: 1;
+            overflow-y: auto;
+            overflow-x: hidden;
+            padding: 1rem;
+            -webkit-overflow-scrolling: touch;
+            min-height: 0;
+        }
+
+        .cart-item {
+            display: flex;
+            gap: 1rem;
+            padding: 1rem;
+            background: #f8f9fa;
+            border-radius: 15px;
+            margin-bottom: 1rem;
+            animation: slideIn 0.3s ease;
+            transition: all 0.3s;
+            border: 2px solid transparent;
+            flex-shrink: 0;
+        }
+
+        .cart-item:hover {
+            border-color: var(--primary);
+            transform: translateX(5px);
+        }
+
+        .cart-item-image {
+            width: 80px;
+            height: 80px;
+            border-radius: 10px;
+            object-fit: cover;
+            flex-shrink: 0;
+        }
+
+        .cart-item-details {
+            flex: 1;
+            min-width: 0;
+        }
+
+        .cart-item-details h4 {
+            font-size: 1rem;
+            margin-bottom: 0.3rem;
+            color: var(--secondary);
+            word-wrap: break-word;
+        }
+
+        .cart-item-price {
+            color: var(--primary);
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+            font-size: 1.1rem;
+        }
+
+        .quantity-control {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .quantity-btn {
+            width: 36px;
+            height: 36px;
+            border: 2px solid var(--primary);
+            background: white;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-weight: 700;
+            color: var(--primary);
+            flex-shrink: 0;
+            -webkit-touch-callout: none;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.1rem;
+        }
+
+        .quantity-btn:hover {
+            background: var(--primary);
+            color: white;
+            transform: scale(1.1);
+        }
+
+        .remove-item {
+            color: var(--accent);
+            cursor: pointer;
+            transition: all 0.3s;
+            font-size: 1.2rem;
+            margin-left: auto;
+            padding: 0.5rem;
+            -webkit-touch-callout: none;
+        }
+
+        .remove-item:hover {
+            transform: scale(1.2) rotate(15deg);
+        }
+
+        .cart-footer {
+            padding: 1rem 1.5rem;
+            background: white;
+            border-top: 2px solid #eee;
+            box-shadow: 0 -5px 20px rgba(0,0,0,0.05);
+            flex-shrink: 0;
+            z-index: 10;
+            position: relative;
+        }
+
+        .bill-details {
+            margin-bottom: 1rem;
+        }
+
+        .bill-row {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 0.5rem;
+            color: #666;
+            font-size: 0.95rem;
+        }
+
+        .bill-row.total {
+            font-size: 1.2rem;
+            font-weight: 700;
+            color: var(--secondary);
+            border-top: 2px solid #ddd;
+            padding-top: 0.5rem;
+            margin-top: 0.5rem;
+        }
+
+        .order-buttons {
+            display: flex;
+            flex-direction: column;
+            gap: 0.8rem;
+        }
+
+        .place-order-btn {
+            width: 100%;
+            background: linear-gradient(45deg, var(--whatsapp), #128c7e);
+            color: white;
+            border: none;
+            padding: 1rem;
+            border-radius: 12px;
+            font-size: 1rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+            box-shadow: 0 5px 20px rgba(37, 211, 102, 0.3);
+            position: relative;
+            overflow: hidden;
+            min-height: 50px;
+            -webkit-touch-callout: none;
+            user-select: none;
+        }
+
+        .place-order-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 30px rgba(37, 211, 102, 0.5);
+        }
+
+        .copy-order-btn {
+            width: 100%;
+            background: linear-gradient(45deg, var(--copy), #2980b9);
+            color: white;
+            border: none;
+            padding: 1rem;
+            border-radius: 12px;
+            font-size: 1rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+            box-shadow: 0 5px 20px rgba(52, 152, 219, 0.3);
+            position: relative;
+            overflow: hidden;
+            min-height: 50px;
+            -webkit-touch-callout: none;
+            user-select: none;
+        }
+
+        .copy-order-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 30px rgba(52, 152, 219, 0.5);
+        }
+
+        .copy-order-btn.copied {
+            background: linear-gradient(45deg, var(--success), #229954);
+        }
+
+        .instagram-order-btn {
+            width: 100%;
+            background: linear-gradient(45deg, #f09433 0%, #e6683c 25%, #dc2743 50%, #cc2366 75%, #bc1888 100%);
+            color: white;
+            border: none;
+            padding: 1rem;
+            border-radius: 12px;
+            font-size: 1rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+            box-shadow: 0 5px 20px rgba(220, 39, 67, 0.3);
+            position: relative;
+            overflow: hidden;
+            min-height: 50px;
+            -webkit-touch-callout: none;
+            user-select: none;
+        }
+
+        .instagram-order-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 30px rgba(220, 39, 67, 0.5);
+        }
+
+        .empty-cart {
+            text-align: center;
+            padding: 3rem 1rem;
+            color: #999;
+        }
+
+        .empty-cart i {
+            font-size: 4rem;
+            margin-bottom: 1rem;
+            opacity: 0.5;
+            animation: bounce 2s infinite;
+        }
+
+        .overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.6);
+            backdrop-filter: blur(5px);
+            z-index: 1500;
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.3s;
+            pointer-events: none;
+        }
+
+        .overlay.active {
+            opacity: 1;
+            visibility: visible;
+            pointer-events: auto;
+        }
+
+        .developer-credit {
+            background: rgba(0,0,0,0.8);
+            backdrop-filter: blur(10px);
+            padding: 2rem 1rem;
+            text-align: center;
+            color: rgba(255,255,255,0.8);
+            border-top: 2px solid var(--primary);
+            position: relative;
+            z-index: 10;
+        }
+
+        .developer-credit h4 {
+            color: var(--primary);
+            font-size: 1.2rem;
+            margin-bottom: 0.5rem;
+            font-family: 'Playfair Display', serif;
+        }
+
+        .developer-credit p {
+            font-size: 0.9rem;
+            margin-bottom: 1rem;
+        }
+
+        .developer-links {
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+            flex-wrap: wrap;
+        }
+
+        .developer-links a {
+            color: white;
+            text-decoration: none;
+            padding: 0.5rem 1rem;
+            border-radius: 25px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            transition: all 0.3s;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .dev-whatsapp {
+            background: linear-gradient(45deg, var(--whatsapp), #128c7e);
+        }
+
+        .dev-instagram {
+            background: linear-gradient(45deg, #f09433, #e6683c, #dc2743);
+        }
+
+        .dev-call {
+            background: linear-gradient(45deg, var(--primary), var(--primary-dark));
+        }
+
+        .developer-links a:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+        }
+
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes slideIn {
+            from { opacity: 0; transform: translateX(-20px); }
+            to { opacity: 1; transform: translateX(0); }
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        .toast {
+            position: fixed;
+            bottom: 100px;
+            left: 50%;
+            transform: translateX(-50%) translateY(100px);
+            background: var(--secondary);
+            color: white;
+            padding: 1rem 2rem;
+            border-radius: 50px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+            z-index: 4000;
+            opacity: 0;
+            transition: all 0.3s;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            max-width: 90%;
+            text-align: center;
+            pointer-events: none;
+        }
+
+        .toast.show {
+            transform: translateX(-50%) translateY(0);
+            opacity: 1;
+        }
+
+        .toast.success {
+            background: linear-gradient(45deg, var(--success), #229954);
+        }
+
+        .toast.error {
+            background: linear-gradient(45deg, var(--accent), #c0392b);
+        }
+
+        @media (max-width: 768px) {
+            .mobile-menu-btn {
+                display: block;
+            }
+
+            .nav-links {
+                position: fixed;
+                top: 70px;
+                left: -100%;
+                width: 100%;
+                height: calc(100vh - 70px);
+                background: rgba(26, 26, 46, 0.98);
+                flex-direction: column;
+                padding: 2rem;
+                transition: left 0.3s;
+                gap: 2rem;
+            }
+
+            .nav-links.active {
+                left: 0;
+            }
+
+            .hero h1 {
+                font-size: 2.2rem;
+            }
+
+            .hero p {
+                font-size: 1rem;
+            }
+
+            .menu-grid {
+                grid-template-columns: 1fr;
+                gap: 1.5rem;
+            }
+
+            .section-title {
+                font-size: 2rem;
+            }
+
+            .cart-sidebar {
+                max-width: 100%;
+                border-radius: 0;
+            }
+
+            .cart-header {
+                padding: 1rem;
+            }
+
+            .cart-header h2 {
+                font-size: 1.2rem;
+            }
+
+            .cart-items {
+                padding: 0.8rem;
+            }
+
+            .cart-item {
+                padding: 0.8rem;
+            }
+
+            .cart-item-image {
+                width: 70px;
+                height: 70px;
+            }
+
+            .cart-footer {
+                padding: 1rem;
+            }
+
+            .category-btn {
+                padding: 0.6rem 1rem;
+                font-size: 0.85rem;
+            }
+
+            .location-bar {
+                font-size: 0.85rem;
+                padding: 0.8rem;
+            }
+
+            .view-cart-float {
+                padding: 0.9rem 1.5rem;
+                font-size: 0.95rem;
+                bottom: 15px;
+                width: 90%;
+                max-width: 350px;
+                justify-content: center;
+            }
+
+            .toast {
+                bottom: 90px;
+                font-size: 0.9rem;
+                padding: 0.8rem 1.5rem;
+                width: 90%;
+            }
+
+            .place-order-btn, .copy-order-btn, .instagram-order-btn {
+                padding: 0.9rem;
+                font-size: 0.95rem;
+            }
+
+            .search-input {
+                font-size: 0.9rem;
+                padding: 0.9rem 1rem 0.9rem 2.5rem;
+            }
+
+            .developer-links {
+                flex-direction: column;
+                align-items: center;
+            }
+
+            .developer-links a {
+                width: 90%;
+                justify-content: center;
+            }
+
+            .deals-section {
+                padding: 1.5rem;
+            }
+
+            .deal-card {
+                padding: 1rem;
+            }
+
+            .deal-card h4 {
+                font-size: 1.1rem;
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 0.5rem;
+            }
+        }
+
+        .loader {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, #1a1a2e, #16213e);
+            z-index: 9999;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            transition: opacity 0.5s;
+        }
+
+        .loader.hidden {
+            opacity: 0;
+            pointer-events: none;
+        }
+
+        .spinner {
+            width: 60px;
+            height: 60px;
+            border: 4px solid rgba(255,255,255,0.1);
+            border-top: 4px solid var(--primary);
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+            margin-bottom: 1rem;
+        }
+
+        .loader-text {
+            color: white;
+            font-family: 'Playfair Display', serif;
+            font-size: 1.5rem;
+            animation: fadeIn 1s ease;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+    </style>
+<base target="_blank">
+</head>
+<body>
+    <div class="loader" id="loader">
+        <div class="spinner"></div>
+        <div class="loader-text">Supreme Pizza Heart</div>
+    </div>
+
+    <div class="bg-pattern"></div>
+
+    <header>
+        <nav>
+            <a href="#" class="logo">
+                <i class="fas fa-heart"></i>
+                Supreme Pizza Heart
+            </a>
+
+            <button class="mobile-menu-btn" onclick="toggleMobileMenu()">
+                <i class="fas fa-bars"></i>
+            </button>
+
+            <ul class="nav-links" id="navLinks">
+                <li>
+                    <select class="currency-selector" id="currencySelector" onchange="changeCurrency()">
+                        <option value="PKR" selected>PKR Rs</option>
+                        <option value="USD">USD $</option>
+                        <option value="EUR">EUR €</option>
+                        <option value="GBP">GBP £</option>
+                        <option value="AED">AED</option>
+                        <option value="SAR">SAR</option>
+                        <option value="INR">INR ₹</option>
+                    </select>
+                </li>
+                <li><a href="#menu" onclick="closeMobileMenu()">Menu</a></li>
+                <li><a href="#deals" onclick="scrollToDeals(); closeMobileMenu();">Deals</a></li>
+                <li>
+                    <div class="cart-icon" onclick="toggleCart(); closeMobileMenu();">
+                        <i class="fas fa-shopping-cart"></i>
+                        <span class="cart-count" id="cartCount">0</span>
+                    </div>
+                </li>
+            </ul>
+        </nav>
+    </header>
+
+    <button class="view-cart-float" id="viewCartFloat" onclick="toggleCart()">
+        <i class="fas fa-shopping-cart"></i>
+        <span>View Cart</span>
+        <span id="floatCartCount" style="background: rgba(255,255,255,0.3); padding: 0.2rem 0.6rem; border-radius: 15px; font-size: 0.85rem;">0</span>
+    </button>
+
+    <section class="hero">
+        <div class="hero-content">
+            <h1>Supreme Pizza Heart</h1>
+            <p>Authentic Taste, Supreme Quality - Khanqah Shareef, Bahawalpur's Favorite</p>
+            <a href="#menu" class="cta-btn">Explore Menu</a>
+        </div>
+    </section>
+
+    <div class="location-bar">
+        <i class="fas fa-map-marker-alt"></i>
+        <span>Khanqah Shareef, Bahawalpur</span>
+        <a href="https://maps.app.goo.gl/M7d4khYFi11sKQe68" target="_blank">
+            <i class="fas fa-external-link-alt"></i> View on Google Maps
+        </a>
+    </div>
+
+    <section class="menu-section" id="menu">
+        <h2 class="section-title">Our Menu</h2>
+        <p class="section-subtitle">Delicious food made with love and the freshest ingredients</p>
+
+        <div class="search-container">
+            <i class="fas fa-search search-icon"></i>
+            <input type="text" class="search-input" id="searchInput" placeholder="Search menu items..." onkeyup="searchMenu()">
+        </div>
+
+        <div class="category-filter">
+            <button class="category-btn active" onclick="filterCategory('all')">All</button>
+            <button class="category-btn" onclick="filterCategory('special-pizza')">Special Pizza</button>
+            <button class="category-btn" onclick="filterCategory('stuff-crust')">Stuff Crust</button>
+            <button class="category-btn" onclick="filterCategory('traditional-pizza')">Traditional</button>
+            <button class="category-btn" onclick="filterCategory('pasta')">Pasta</button>
+            <button class="category-btn" onclick="filterCategory('sandwich')">Sandwich</button>
+            <button class="category-btn" onclick="filterCategory('burger')">Burgers</button>
+            <button class="category-btn" onclick="filterCategory('wings')">Wings & More</button>
+            <button class="category-btn" onclick="filterCategory('roll')">Rolls</button>
+            <button class="category-btn" onclick="filterCategory('shawarma')">Shawarma</button>
+            <button class="category-btn" onclick="filterCategory('rice')">Rice</button>
+            <button class="category-btn" onclick="filterCategory('broast')">Broast</button>
+            <button class="category-btn" onclick="filterCategory('crispy')">Crispy</button>
+            <button class="category-btn" onclick="filterCategory('platter')">Platters</button>
+            <button class="category-btn" onclick="filterCategory('beverage')">Beverages</button>
+            <button class="category-btn" onclick="filterCategory('family-deal')">Family Deals</button>
+            <button class="category-btn" onclick="filterCategory('fried-deal')">Fried Deals</button>
+            <button class="category-btn" onclick="filterCategory('midnight-deal')">Midnight Deals</button>
+        </div>
+
+        <div class="menu-grid" id="menuGrid"></div>
+    </section>
+
+    <div class="overlay" id="overlay" onclick="toggleCart()"></div>
+
+    <div class="cart-sidebar" id="cartSidebar">
+        <div class="cart-header">
+            <h2><i class="fas fa-shopping-cart"></i> Your Cart</h2>
+            <button class="close-cart" onclick="toggleCart()">
+                <i class="fas fa-times"></i>
+            </button>
+        </div>
+
+        <div class="cart-items" id="cartItems">
+            <div class="empty-cart">
+                <i class="fas fa-shopping-basket"></i>
+                <p>Your cart is empty</p>
+                <button class="cta-btn" onclick="toggleCart()" style="margin-top: 1rem; padding: 0.8rem 1.5rem; font-size: 0.9rem;">
+                    Browse Menu
+                </button>
+            </div>
+        </div>
+
+        <div class="cart-footer" id="cartFooter" style="display: none;">
+            <div class="bill-details">
+                <div class="bill-row">
+                    <span>Subtotal:</span>
+                    <span id="subtotal">Rs 0</span>
+                </div>
+                <div class="bill-row total">
+                    <span>Total:</span>
+                    <span id="totalAmount">Rs 0</span>
+                </div>
+            </div>
+
+            <div class="order-buttons">
+                <button class="place-order-btn" id="whatsappBtn" onclick="placeOrder('whatsapp')">
+                    <i class="fab fa-whatsapp"></i> Order via WhatsApp
+                </button>
+
+                <button class="copy-order-btn" id="copyBtn" onclick="copyOrder()">
+                    <i class="fas fa-copy"></i> <span id="copyBtnText">Copy Order Details</span>
+                </button>
+
+                <button class="instagram-order-btn" id="instagramBtn" onclick="openInstagram()">
+                    <i class="fab fa-instagram"></i> Open Instagram DM
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <div class="developer-credit">
+        <h4><i class="fas fa-store"></i> Supreme Pizza Heart</h4>
+        <p style="font-size: 1rem; margin-bottom: 0.5rem;"><i class="fas fa-user-tie" style="color: var(--primary); margin-right: 5px;"></i> Manager: Saqlain Bhatti</p>
+        <p style="font-size: 0.9rem; margin-bottom: 1rem; opacity: 0.9;"><i class="fas fa-map-marker-alt" style="color: var(--primary); margin-right: 5px;"></i> Khanqah Shareef, Bahawalpur</p>
+        <div class="developer-links">
+            <a href="https://wa.me/923002945776" class="dev-whatsapp" target="_blank">
+                <i class="fab fa-whatsapp"></i> 0300-2945776
+            </a>
+            <a href="https://instagram.com/supremepizzaheart_" class="dev-instagram" target="_blank">
+                <i class="fab fa-instagram"></i> @supremepizzaheart_
+            </a>
+            <a href="https://www.facebook.com/share/18PDE6z8e7/" class="dev-call" target="_blank" style="background: linear-gradient(45deg, #1877f2, #4267B2);">
+                <i class="fab fa-facebook-f"></i> Facebook
+            </a>
+            <a href="tel:03002945776" class="dev-call">
+                <i class="fas fa-phone"></i> Call Now
+            </a>
+        </div>
+    </div>
+
+    <div class="toast" id="toast"></div>
+
+    <script>
+
+        // ==========================================
+        // CONTACT INFO
+        // ==========================================
+        const WHATSAPP_NUMBER = '923208519638';
+        const INSTAGRAM_USERNAME = 'shahbaz_360';
+
+        // ==========================================
+        // CURRENCY SETTINGS
+        // ==========================================
+        const CURRENCIES = {
+            'PKR': { symbol: 'Rs', rate: 1, name: 'Pakistani Rupee' },
+            'USD': { symbol: '$', rate: 0.0036, name: 'US Dollar' },
+            'EUR': { symbol: '€', rate: 0.0033, name: 'Euro' },
+            'GBP': { symbol: '£', rate: 0.0028, name: 'British Pound' },
+            'AED': { symbol: 'AED', rate: 0.013, name: 'UAE Dirham' },
+            'SAR': { symbol: 'SAR', rate: 0.013, name: 'Saudi Riyal' },
+            'INR': { symbol: '₹', rate: 0.30, name: 'Indian Rupee' }
+        };
+
+        // ==========================================
+        // MENU ITEMS - COMPLETE MENU (NO DISCOUNTS)
+        // ==========================================
+        const MENU_ITEMS = [
+            // SPECIAL PIZZA
+            { id: 1, name: "Heart Special Pizza", category: "special-pizza", price: 400, description: "Our signature pizza with special toppings", image: "https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?w=400", variants: [{name: "Small", price: 400}, {name: "Medium", price: 850}, {name: "Large", price: 1100}] },
+            { id: 2, name: "Malai Botti Pizza", category: "special-pizza", price: 400, description: "Creamy malai boti with special spices", image: "https://images.unsplash.com/photo-1604382354936-07c5d9983bd3?w=400", variants: [{name: "Small", price: 400}, {name: "Medium", price: 850}, {name: "Large", price: 1100}] },
+            { id: 3, name: "Shahi Pizza", category: "special-pizza", price: 400, description: "Royal taste with premium toppings", image: "https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?w=400", variants: [{name: "Small", price: 400}, {name: "Medium", price: 850}, {name: "Large", price: 1100}] },
+            { id: 4, name: "Nawabi Pizza", category: "special-pizza", price: 400, description: "Nawabi style with rich flavors", image: "https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?w=400", variants: [{name: "Small", price: 400}, {name: "Medium", price: 850}, {name: "Large", price: 1100}] },
+            { id: 5, name: "Bone Fire Pizza", category: "special-pizza", price: 400, description: "Spicy and smoky bone fire flavor", image: "https://images.unsplash.com/photo-1513104890138-7c749659a591?w=400", variants: [{name: "Small", price: 400}, {name: "Medium", price: 850}, {name: "Large", price: 1100}] },
+            { id: 6, name: "Mexcian Pizza", category: "special-pizza", price: 400, description: "Mexican style with spicy toppings", image: "https://images.unsplash.com/photo-1574071318508-1cdbab80d002?w=400", variants: [{name: "Small", price: 400}, {name: "Medium", price: 850}, {name: "Large", price: 1100}] },
+            { id: 7, name: "Extreme Pizza", category: "special-pizza", price: 1000, description: "Extreme flavors for extreme taste", image: "https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?w=400", variants: [{name: "Medium", price: 1000}, {name: "Large", price: 1300}] },
+            { id: 8, name: "Lazania Pizza", category: "special-pizza", price: 1000, description: "Lasagna style layered pizza", image: "https://images.unsplash.com/photo-1571407970349-bc81e7e96d47?w=400", variants: [{name: "Medium", price: 1000}, {name: "Large", price: 1300}] },
+            { id: 9, name: "Achari Pizza", category: "special-pizza", price: 400, description: "Desi achari flavor pizza", image: "https://images.unsplash.com/photo-1574071318508-1cdbab80d002?w=400", variants: [{name: "Small", price: 400}, {name: "Medium", price: 850}, {name: "Large", price: 1100}] },
+            { id: 10, name: "Heart Pizza", category: "special-pizza", price: 400, description: "Classic heart shaped pizza", image: "https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?w=400", variants: [{name: "Small", price: 400}, {name: "Medium", price: 850}, {name: "Large", price: 1100}] },
+            { id: 11, name: "Chicken Supreme Pizza", category: "special-pizza", price: 400, description: "Loaded with chicken supreme", image: "https://images.unsplash.com/photo-1571407970349-bc81e7e96d47?w=400", variants: [{name: "Small", price: 400}, {name: "Medium", price: 850}, {name: "Large", price: 1100}] },
+
+            // STUFF CRUST
+            { id: 12, name: "Behari Kabab Pizza", category: "stuff-crust", price: 1050, description: "Stuff crust with behari kabab filling", image: "https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?w=400", variants: [{name: "Medium", price: 1050}, {name: "Large", price: 1300}] },
+            { id: 13, name: "Crown Crust Pizza", category: "stuff-crust", price: 1300, description: "Crown shaped stuffed crust", image: "https://images.unsplash.com/photo-1574071318508-1cdbab80d002?w=400", variants: [{name: "Large", price: 1300}] },
+            { id: 14, name: "Cheese Crust Pizza", category: "stuff-crust", price: 1300, description: "Extra cheese stuffed in crust", image: "https://images.unsplash.com/photo-1513104890138-7c749659a591?w=400", variants: [{name: "Large", price: 1300}] },
+            { id: 15, name: "Seekh Kabab Crust Pizza", category: "stuff-crust", price: 1300, description: "Seekh kabab stuffed crust", image: "https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?w=400", variants: [{name: "Large", price: 1300}] },
+
+            // TRADITIONAL PIZZA
+            { id: 16, name: "Chicken Tikka Pizza", category: "traditional-pizza", price: 400, description: "Classic chicken tikka flavor", image: "https://images.unsplash.com/photo-1574071318508-1cdbab80d002?w=400", variants: [{name: "Small", price: 400}, {name: "Medium", price: 800}, {name: "Large", price: 1000}] },
+            { id: 17, name: "Chicken Fajita Pizza", category: "traditional-pizza", price: 400, description: "Mexican fajita style chicken", image: "https://images.unsplash.com/photo-1604382354936-07c5d9983bd3?w=400", variants: [{name: "Small", price: 400}, {name: "Medium", price: 800}, {name: "Large", price: 1000}] },
+            { id: 18, name: "Fajita Sicilian Pizza", category: "traditional-pizza", price: 400, description: "Sicilian style fajita pizza", image: "https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?w=400", variants: [{name: "Small", price: 400}, {name: "Medium", price: 800}, {name: "Large", price: 1000}] },
+            { id: 19, name: "Chicken Supreme Pizza", category: "traditional-pizza", price: 400, description: "Traditional chicken supreme", image: "https://images.unsplash.com/photo-1571407970349-bc81e7e96d47?w=400", variants: [{name: "Small", price: 400}, {name: "Medium", price: 800}, {name: "Large", price: 1000}] },
+            { id: 20, name: "Euro Pizza", category: "traditional-pizza", price: 400, description: "European style pizza", image: "https://images.unsplash.com/photo-1513104890138-7c749659a591?w=400", variants: [{name: "Small", price: 400}, {name: "Medium", price: 800}, {name: "Large", price: 1000}] },
+            { id: 21, name: "Vege Lover Pizza", category: "traditional-pizza", price: 400, description: "Loaded with fresh vegetables", image: "https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?w=400", variants: [{name: "Small", price: 400}, {name: "Medium", price: 800}, {name: "Large", price: 1000}] },
+            { id: 22, name: "Cheese Lover Pizza", category: "traditional-pizza", price: 400, description: "Extra cheese for cheese lovers", image: "https://images.unsplash.com/photo-1574071318508-1cdbab80d002?w=400", variants: [{name: "Small", price: 400}, {name: "Medium", price: 800}, {name: "Large", price: 1000}] },
+            { id: 23, name: "Chicken Pineapple Pizza", category: "traditional-pizza", price: 400, description: "Sweet and savory combination", image: "https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?w=400", variants: [{name: "Small", price: 400}, {name: "Medium", price: 800}, {name: "Large", price: 1000}] },
+
+            // PASTA
+            { id: 24, name: "Heart Special Pasta", category: "pasta", price: 400, description: "Our special pasta with secret sauce", image: "https://images.unsplash.com/photo-1621996346565-e3dbc646d9a9?w=400", variants: [{name: "Half", price: 400}, {name: "Full", price: 750}] },
+            { id: 25, name: "Flaming Pasta", category: "pasta", price: 400, description: "Spicy flaming hot pasta", image: "https://images.unsplash.com/photo-1551183053-bf91a1d81141?w=400", variants: [{name: "Half", price: 400}, {name: "Full", price: 750}] },
+
+            // SANDWICH
+            { id: 26, name: "Heart Special Sandwich", category: "sandwich", price: 500, description: "Special loaded sandwich", image: "https://images.unsplash.com/photo-1554433607-66b5efe9d304?w=400", variants: [{name: "Regular", price: 500}] },
+            { id: 27, name: "Mexican Sandwich", category: "sandwich", price: 500, description: "Mexican style spicy sandwich", image: "https://images.unsplash.com/photo-1554433607-66b5efe9d304?w=400", variants: [{name: "Regular", price: 500}] },
+
+            // BURGERS
+            { id: 28, name: "Zinger Burger", category: "burger", price: 250, description: "Crispy zinger chicken burger", image: "https://images.unsplash.com/photo-1568901346375-23c9450c58cd?w=400", variants: [{name: "Regular", price: 250}] },
+            { id: 29, name: "Tower Burger", category: "burger", price: 450, description: "Double decker tower burger", image: "https://images.unsplash.com/photo-1553979459-d2229ba7433b?w=400", variants: [{name: "Regular", price: 450}] },
+            { id: 30, name: "Zinger With Cheese", category: "burger", price: 300, description: "Zinger burger with extra cheese", image: "https://images.unsplash.com/photo-1553979459-d2229ba7433b?w=400", variants: [{name: "Regular", price: 300}] },
+            { id: 31, name: "Zinger With Fries", category: "burger", price: 300, description: "Zinger burger with fries", image: "https://images.unsplash.com/photo-1553979459-d2229ba7433b?w=400", variants: [{name: "Regular", price: 300}] },
+            { id: 32, name: "Chicken Petty Burger", category: "burger", price: 200, description: "Classic chicken patty burger", image: "https://images.unsplash.com/photo-1572802419224-296b0aeee0d9?w=400", variants: [{name: "Regular", price: 200}] },
+            { id: 33, name: "Tower Burger with Cheese", category: "burger", price: 500, description: "Tower burger with extra cheese", image: "https://images.unsplash.com/photo-1553979459-d2229ba7433b?w=400", variants: [{name: "Regular", price: 500}] },
+
+            // WINGS & MORE
+            { id: 34, name: "Hot Wings", category: "wings", price: 300, description: "Spicy hot chicken wings", image: "https://images.unsplash.com/photo-1567620832903-9fc6debc209f?w=400", variants: [{name: "6 Pcs", price: 300}, {name: "12 Pcs", price: 550}] },
+            { id: 35, name: "Oven Baked Wings", category: "wings", price: 350, description: "Healthy oven baked wings", image: "https://images.unsplash.com/photo-1606728035253-49e8a23146de?w=400", variants: [{name: "6 Pcs", price: 350}, {name: "12 Pcs", price: 700}] },
+            { id: 36, name: "Peri Peri Wings", category: "wings", price: 350, description: "Peri peri flavored wings", image: "https://images.unsplash.com/photo-1567620832903-9fc6debc209f?w=400", variants: [{name: "6 Pcs", price: 350}, {name: "12 Pcs", price: 700}] },
+            { id: 37, name: "White Chicken Wings", category: "wings", price: 350, description: "Creamy white sauce wings", image: "https://images.unsplash.com/photo-1626082927389-6cd097cdc6ec?w=400", variants: [{name: "6 Pcs", price: 350}, {name: "12 Pcs", price: 700}] },
+            { id: 38, name: "Hot Shot", category: "wings", price: 400, description: "Spicy hot shot bites", image: "https://images.unsplash.com/photo-1527477396000-64ca9c1f6c7e?w=400", variants: [{name: "6 Pcs", price: 400}] },
+            { id: 39, name: "Nuggets", category: "wings", price: 250, description: "Crispy chicken nuggets", image: "https://images.unsplash.com/photo-1626082927389-6cd097cdc6ec?w=400", variants: [{name: "5 Pcs", price: 250}, {name: "10 Pcs", price: 450}] },
+            { id: 40, name: "Nuggets With Cheese", category: "wings", price: 300, description: "Nuggets with cheese dip", image: "https://images.unsplash.com/photo-1606728035253-49e8a23146de?w=400", variants: [{name: "5 Pcs", price: 300}, {name: "10 Pcs", price: 600}] },
+            { id: 41, name: "Fries Loaded with Cheese", category: "wings", price: 400, description: "Cheese loaded french fries", image: "https://images.unsplash.com/photo-1573080496219-bb080dd4f877?w=400", variants: [{name: "Small", price: 400}, {name: "Large", price: 650}] },
+            { id: 42, name: "French Fries", category: "wings", price: 250, description: "Classic crispy french fries", image: "https://images.unsplash.com/photo-1630384060421-cb20d0e0649d?w=400", variants: [{name: "Small", price: 250}, {name: "Large", price: 350}] },
+
+            // ROLLS
+            { id: 43, name: "Heart Special Roll", category: "roll", price: 500, description: "Special spicy chicken roll", image: "https://images.unsplash.com/photo-1626700051175-6818013e1d4f?w=400", variants: [{name: "Spicy", price: 500}] },
+            { id: 44, name: "Shahi Chicken Roll", category: "roll", price: 500, description: "Royal shahi style roll", image: "https://images.unsplash.com/photo-1561651823-34a0658ebc9d?w=400", variants: [{name: "Spicy", price: 500}] },
+            { id: 45, name: "Behari Chicken Roll", category: "roll", price: 500, description: "Behari boti roll", image: "https://images.unsplash.com/photo-1541557435984-1c79685a082b?w=400", variants: [{name: "Spicy", price: 500}] },
+            { id: 46, name: "Zinger Pratha", category: "roll", price: 250, description: "Zinger in pratha roll", image: "https://images.unsplash.com/photo-1634034379073-f689b460a3fc?w=400", variants: [{name: "Regular", price: 250}] },
+            { id: 47, name: "Chicken Pratha", category: "roll", price: 250, description: "Chicken pratha roll", image: "https://images.unsplash.com/photo-1529006557810-274b9b2fc783?w=400", variants: [{name: "Regular", price: 250}] },
+            { id: 48, name: "Arabic Pratha", category: "roll", price: 250, description: "Arabic style pratha roll", image: "https://images.unsplash.com/photo-1561651823-34a0658ebc9d?w=400", variants: [{name: "Regular", price: 250}] },
+
+            // SHAWARMA
+            { id: 49, name: "Chicken Shawarma", category: "shawarma", price: 250, description: "Classic chicken shawarma", image: "https://images.unsplash.com/photo-1634034379073-f689b460a3fc?w=400", variants: [{name: "Regular", price: 250}] },
+            { id: 50, name: "Special Shawarma", category: "shawarma", price: 250, description: "Special loaded shawarma", image: "https://images.unsplash.com/photo-1561651823-34a0658ebc9d?w=400", variants: [{name: "Regular", price: 250}] },
+            { id: 51, name: "Shawarma with Cheese", category: "shawarma", price: 300, description: "Shawarma with extra cheese", image: "https://images.unsplash.com/photo-1529006557810-274b9b2fc783?w=400", variants: [{name: "Regular", price: 300}] },
+            { id: 52, name: "Zinger Shawarma", category: "shawarma", price: 250, description: "Zinger style shawarma", image: "https://images.unsplash.com/photo-1541557435984-1c79685a082b?w=400", variants: [{name: "Regular", price: 250}] },
+
+            // RICE
+            { id: 53, name: "Chili Rice", category: "rice", price: 450, description: "Spicy chili flavored rice", image: "https://images.unsplash.com/photo-1603133872878-684f208fb84b?w=400", variants: [{name: "Regular", price: 450}] },
+            { id: 54, name: "Special Rice", category: "rice", price: 450, description: "Special seasoned rice", image: "https://images.unsplash.com/photo-1563379091339-03b21ab4a4f8?w=400", variants: [{name: "Regular", price: 450}] },
+
+            // BROAST
+            { id: 55, name: "Full Chargha Broast", category: "broast", price: 1300, description: "Full chargha style broast chicken", image: "https://images.unsplash.com/photo-1594007654729-407eedc4be65?w=400", variants: [{name: "Full", price: 1300}] },
+            { id: 56, name: "Broast Chest Piece", category: "broast", price: 380, description: "Broast chicken chest piece", image: "https://images.unsplash.com/photo-1626082927389-6cd097cdc6ec?w=400", variants: [{name: "Regular", price: 380}] },
+            { id: 57, name: "Broast Leg Piece", category: "broast", price: 350, description: "Broast chicken leg piece", image: "https://images.unsplash.com/photo-1606728035253-49e8a23146de?w=400", variants: [{name: "Regular", price: 350}] },
+
+            // CRISPY
+            { id: 58, name: "Crispy Chest", category: "crispy", price: 450, description: "Crispy fried chicken chest", image: "https://images.unsplash.com/photo-1598103442097-8b74394b95c6?w=400", variants: [{name: "Regular", price: 450}] },
+            { id: 59, name: "Crispy Leg", category: "crispy", price: 380, description: "Crispy fried chicken leg", image: "https://images.unsplash.com/photo-1626082927389-6cd097cdc6ec?w=400", variants: [{name: "Regular", price: 380}] },
+
+            // PLATTERS
+            { id: 60, name: "Golden Platter", category: "platter", price: 750, description: "Oven Baked Wings 6 Pcs, Chicken Roll 4 Pcs, Fries + Mix Fruits Salad + 2 Dip Sauce", image: "https://images.unsplash.com/photo-1544025162-d76694265947?w=400", variants: [{name: "Regular", price: 750}] },
+            { id: 61, name: "Trio Platter", category: "platter", price: 750, description: "Hot Wings 6 Pcs, Chicken Seekh Kabab 4 Pcs, Mix Fruits Salad + Shahi Sauce + Pita", image: "https://images.unsplash.com/photo-1544025162-d76694265947?w=400", variants: [{name: "Regular", price: 750}] },
+
+            // BEVERAGES
+            { id: 62, name: "Regular Drink", category: "beverage", price: 60, description: "Regular soft drink", image: "https://images.unsplash.com/photo-1622483767028-3f66f32aef97?w=400", variants: [{name: "Regular", price: 60}] },
+            { id: 63, name: "Tin Pack", category: "beverage", price: 120, description: "Tin pack soft drink", image: "https://images.unsplash.com/photo-1629203851122-3726ecdf080e?w=400", variants: [{name: "Regular", price: 120}] },
+            { id: 64, name: "500 ml Drink", category: "beverage", price: 120, description: "500ml soft drink", image: "https://images.unsplash.com/photo-1625772299848-864ad7a8e9a4?w=400", variants: [{name: "500ml", price: 120}] },
+            { id: 65, name: "1 Litre Drink", category: "beverage", price: 170, description: "1 litre soft drink", image: "https://images.unsplash.com/photo-1625772299848-864ad7a8e9a4?w=400", variants: [{name: "1 Litre", price: 170}] },
+            { id: 66, name: "1.5 Litre Drink", category: "beverage", price: 200, description: "1.5 litre soft drink", image: "https://images.unsplash.com/photo-1625772299848-864ad7a8e9a4?w=400", variants: [{name: "1.5 Litre", price: 200}] },
+            { id: 67, name: "2.25 Litre Drink", category: "beverage", price: 250, description: "2.25 litre soft drink", image: "https://images.unsplash.com/photo-1625772299848-864ad7a8e9a4?w=400", variants: [{name: "2.25 Litre", price: 250}] },
+            { id: 68, name: "Water", category: "beverage", price: 50, description: "Mineral water", image: "https://images.unsplash.com/photo-1548839140-29a749e1cf4d?w=400", variants: [{name: "Small", price: 50}, {name: "Large", price: 100}] },
+
+            // FAMILY DEALS
+            { id: 69, name: "Family Deal 1", category: "family-deal", price: 1599, description: "4 Small Pizza, 1 Litre Drink", image: "https://images.unsplash.com/photo-1513104890138-7c749659a591?w=400", variants: [{name: "Deal", price: 1599}] },
+            { id: 70, name: "Family Deal 2", category: "family-deal", price: 2200, description: "2 Large Pizza, 1 Litre Drink", image: "https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?w=400", variants: [{name: "Deal", price: 2200}] },
+            { id: 71, name: "Family Deal 3", category: "family-deal", price: 1700, description: "2 Medium Pizza, 1 Litre Drink", image: "https://images.unsplash.com/photo-1574071318508-1cdbab80d002?w=400", variants: [{name: "Deal", price: 1700}] },
+            { id: 72, name: "Family Deal 4", category: "family-deal", price: 900, description: "2 Small Pizza, 1 Litre Drink", image: "https://images.unsplash.com/photo-1604382354936-07c5d9983bd3?w=400", variants: [{name: "Deal", price: 900}] },
+            { id: 73, name: "Family Deal 5", category: "family-deal", price: 1550, description: "1 Large Pizza, 1 Small Pizza, 1 Litre Drink", image: "https://images.unsplash.com/photo-1571407970349-bc81e7e96d47?w=400", variants: [{name: "Deal", price: 1550}] },
+            { id: 74, name: "Family Deal 6", category: "family-deal", price: 1850, description: "1 Large Pizza, 1 Medium Pizza, 1 Litre Drink", image: "https://images.unsplash.com/photo-1604382354936-07c5d9983bd3?w=400", variants: [{name: "Deal", price: 1850}] },
+            { id: 75, name: "Family Deal 7", category: "family-deal", price: 1500, description: "1 Large Pizza, Half Flaming Pasta, 1 Litre Drink", image: "https://images.unsplash.com/photo-1571407970349-bc81e7e96d47?w=400", variants: [{name: "Deal", price: 1500}] },
+            { id: 76, name: "Family Deal 8", category: "family-deal", price: 1800, description: "1 Large Pizza, 2 Zinger Burger, Large Fries, 1.5 Litre Drink", image: "https://images.unsplash.com/photo-1574071318508-1cdbab80d002?w=400", variants: [{name: "Deal", price: 1800}] },
+            { id: 77, name: "Family Deal 9", category: "family-deal", price: 1800, description: "Full Chargha Broast + Fries, 1 Litre Drink", image: "https://images.unsplash.com/photo-1594007654729-407eedc4be65?w=400", variants: [{name: "Deal", price: 1800}] },
+            { id: 78, name: "Family Deal 10", category: "family-deal", price: 2700, description: "12 Hot Wings, 5 Zinger Burger, 1 Large Pizza, 1 Litre Drink", image: "https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?w=400", variants: [{name: "Deal", price: 2700}] },
+
+            // FRIED ITEMS DEALS
+            { id: 79, name: "Fried Deal 1", category: "fried-deal", price: 699, description: "6 Hot Wings, 1 Zinger Burger, Half Litre Drink", image: "https://images.unsplash.com/photo-1567620832903-9fc6debc209f?w=400", variants: [{name: "Deal", price: 699}] },
+            { id: 80, name: "Fried Deal 2", category: "fried-deal", price: 599, description: "1 Zinger Burger, Medium Fries, Half Litre Drink", image: "https://images.unsplash.com/photo-1568901346375-23c9450c58cd?w=400", variants: [{name: "Deal", price: 599}] },
+            { id: 81, name: "Fried Deal 3", category: "fried-deal", price: 700, description: "12 Hot Wings, Fries, 1 Litre Drink", image: "https://images.unsplash.com/photo-1527477396000-64ca9c1f6c7e?w=400", variants: [{name: "Deal", price: 700}] },
+            { id: 82, name: "Fried Deal 4", category: "fried-deal", price: 870, description: "12 Nuggets, 16 Hot Shots, 1 Litre Drink", image: "https://images.unsplash.com/photo-1626082927389-6cd097cdc6ec?w=400", variants: [{name: "Deal", price: 870}] },
+            { id: 83, name: "Fried Deal 5", category: "fried-deal", price: 1300, description: "5 Zinger Burger, 1 Litre Drink", image: "https://images.unsplash.com/photo-1553979459-d2229ba7433b?w=400", variants: [{name: "Deal", price: 1300}] },
+            { id: 84, name: "Fried Deal 6", category: "fried-deal", price: 1050, description: "4 Zinger Burger, 1 Litre Drink", image: "https://images.unsplash.com/photo-1572802419224-296b0aeee0d9?w=400", variants: [{name: "Deal", price: 1050}] },
+            { id: 85, name: "Fried Deal 7", category: "fried-deal", price: 1999, description: "8 Zinger Burger, 1.5 Litre Drink", image: "https://images.unsplash.com/photo-1629203851122-3726ecdf080e?w=400", variants: [{name: "Deal", price: 1999}] },
+            { id: 86, name: "Fried Deal 8", category: "fried-deal", price: 850, description: "Chilli Rice, Half Crispy Piece, Half Drink", image: "https://images.unsplash.com/photo-1563379091339-03b21ab4a4f8?w=400", variants: [{name: "Deal", price: 850}] },
+            { id: 87, name: "Student Deal", category: "fried-deal", price: 699, description: "2 Zinger Burger, 1 Half Drink", image: "https://images.unsplash.com/photo-1625772299848-864ad7a8e9a4?w=400", variants: [{name: "Deal", price: 699}] },
+
+            // MIDNIGHT DEALS
+            { id: 88, name: "Midnight Deal 1", category: "midnight-deal", price: 450, description: "1 Small Pizza, Regular Drink", image: "https://images.unsplash.com/photo-1513104890138-7c749659a591?w=400", variants: [{name: "Deal", price: 450}] },
+            { id: 89, name: "Midnight Deal 2", category: "midnight-deal", price: 950, description: "1 Medium Pizza, 1 Litre Drink", image: "https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?w=400", variants: [{name: "Deal", price: 950}] },
+            { id: 90, name: "Midnight Deal 3", category: "midnight-deal", price: 1150, description: "1 Large Pizza, 1 Litre Drink", image: "https://images.unsplash.com/photo-1574071318508-1cdbab80d002?w=400", variants: [{name: "Deal", price: 1150}] }
+        ];
+
+        // ==========================================
+        // DEALS DATA (NO DISCOUNTS, JUST FOR DISPLAY)
+        // ==========================================
+        const DEALS_DATA = [
+            {
+                id: 1,
+                name: "Family Deal 1",
+                price: 1599,
+                items: "4 Small Pizza, 1 Litre Drink",
+                category: "family-deal"
+            },
+            {
+                id: 2,
+                name: "Family Deal 2",
+                price: 2200,
+                items: "2 Large Pizza, 1 Litre Drink",
+                category: "family-deal"
+            },
+            {
+                id: 3,
+                name: "Family Deal 3",
+                price: 1700,
+                items: "2 Medium Pizza, 1 Litre Drink",
+                category: "family-deal"
+            },
+            {
+                id: 4,
+                name: "Family Deal 4",
+                price: 900,
+                items: "2 Small Pizza, 1 Litre Drink",
+                category: "family-deal"
+            },
+            {
+                id: 5,
+                name: "Family Deal 5",
+                price: 1550,
+                items: "1 Large Pizza, 1 Small Pizza, 1 Litre Drink",
+                category: "family-deal"
+            },
+            {
+                id: 6,
+                name: "Family Deal 6",
+                price: 1850,
+                items: "1 Large Pizza, 1 Medium Pizza, 1 Litre Drink",
+                category: "family-deal"
+            },
+            {
+                id: 7,
+                name: "Family Deal 7",
+                price: 1500,
+                items: "1 Large Pizza, Half Flaming Pasta, 1 Litre Drink",
+                category: "family-deal"
+            },
+            {
+                id: 8,
+                name: "Family Deal 8",
+                price: 1800,
+                items: "1 Large Pizza, 2 Zinger Burger, Large Fries, 1.5 Litre Drink",
+                category: "family-deal"
+            },
+            {
+                id: 9,
+                name: "Family Deal 9",
+                price: 1800,
+                items: "Full Chargha Broast + Fries, 1 Litre Drink",
+                category: "family-deal"
+            },
+            {
+                id: 10,
+                name: "Family Deal 10",
+                price: 2700,
+                items: "12 Hot Wings, 5 Zinger Burger, 1 Large Pizza, 1 Litre Drink",
+                category: "family-deal"
+            },
+            {
+                id: 11,
+                name: "Fried Deal 1",
+                price: 699,
+                items: "6 Hot Wings, 1 Zinger Burger, Half Litre Drink",
+                category: "fried-deal"
+            },
+            {
+                id: 12,
+                name: "Fried Deal 2",
+                price: 599,
+                items: "1 Zinger Burger, Medium Fries, Half Litre Drink",
+                category: "fried-deal"
+            },
+            {
+                id: 13,
+                name: "Fried Deal 3",
+                price: 700,
+                items: "12 Hot Wings, Fries, 1 Litre Drink",
+                category: "fried-deal"
+            },
+            {
+                id: 14,
+                name: "Fried Deal 4",
+                price: 870,
+                items: "12 Nuggets, 16 Hot Shots, 1 Litre Drink",
+                category: "fried-deal"
+            },
+            {
+                id: 15,
+                name: "Fried Deal 5",
+                price: 1300,
+                items: "5 Zinger Burger, 1 Litre Drink",
+                category: "fried-deal"
+            },
+            {
+                id: 16,
+                name: "Fried Deal 6",
+                price: 1050,
+                items: "4 Zinger Burger, 1 Litre Drink",
+                category: "fried-deal"
+            },
+            {
+                id: 17,
+                name: "Fried Deal 7",
+                price: 1999,
+                items: "8 Zinger Burger, 1.5 Litre Drink",
+                category: "fried-deal"
+            },
+            {
+                id: 18,
+                name: "Fried Deal 8",
+                price: 850,
+                items: "Chilli Rice, Half Crispy Piece, Half Drink",
+                category: "fried-deal"
+            },
+            {
+                id: 19,
+                name: "Student Deal",
+                price: 699,
+                items: "2 Zinger Burger, 1 Half Drink",
+                category: "fried-deal"
+            },
+            {
+                id: 20,
+                name: "Midnight Deal 1",
+                price: 450,
+                items: "1 Small Pizza, Regular Drink",
+                category: "midnight-deal"
+            },
+            {
+                id: 21,
+                name: "Midnight Deal 2",
+                price: 950,
+                items: "1 Medium Pizza, 1 Litre Drink",
+                category: "midnight-deal"
+            },
+            {
+                id: 22,
+                name: "Midnight Deal 3",
+                price: 1150,
+                items: "1 Large Pizza, 1 Litre Drink",
+                category: "midnight-deal"
+            }
+        ];
+
+        // ==========================================
+        // APP STATE
+        // ==========================================
+        let cart = [];
+        let currentCurrency = 'PKR';
+        let cartOpen = false;
+        let selectedVariants = {};
+        let currentCategory = 'all';
+        let searchQuery = '';
+
+        // ==========================================
+        // INITIALIZATION
+        // ==========================================
+        document.addEventListener('DOMContentLoaded', function() {
+            setTimeout(() => {
+                document.getElementById('loader').classList.add('hidden');
+            }, 800);
+
+            renderMenu();
+            updateCartCount();
+
+            const savedCurrency = localStorage.getItem('currency');
+            if (savedCurrency && CURRENCIES[savedCurrency]) {
+                currentCurrency = savedCurrency;
+                document.getElementById('currencySelector').value = currentCurrency;
+            }
+        });
+
+        // ==========================================
+        // CURRENCY
+        // ==========================================
+        function changeCurrency() {
+            currentCurrency = document.getElementById('currencySelector').value;
+            localStorage.setItem('currency', currentCurrency);
+            renderMenu();
+            if (cartOpen) {
+                renderCart();
+            }
+            showToast('Currency: ' + CURRENCIES[currentCurrency].name, 'success');
+        }
+
+        function formatPrice(amountInPKR) {
+            const currency = CURRENCIES[currentCurrency];
+            const converted = amountInPKR * currency.rate;
+
+            if (currentCurrency === 'PKR') {
+                return currency.symbol + ' ' + converted.toLocaleString('en-PK');
+            } else {
+                return currency.symbol + converted.toFixed(2);
+            }
+        }
+
+        // ==========================================
+        // MOBILE MENU
+        // ==========================================
+        function toggleMobileMenu() {
+            document.getElementById('navLinks').classList.toggle('active');
+        }
+
+        function closeMobileMenu() {
+            document.getElementById('navLinks').classList.remove('active');
+        }
+
+        // ==========================================
+        // SCROLL TO DEALS
+        // ==========================================
+        function scrollToDeals() {
+            // Show deals category
+            filterCategory('family-deal');
+            document.getElementById('menu').scrollIntoView({ behavior: 'smooth' });
+        }
+
+        // ==========================================
+        // SEARCH
+        // ==========================================
+        function searchMenu() {
+            searchQuery = document.getElementById('searchInput').value.toLowerCase();
+            renderMenu(currentCategory);
+        }
+
+        // ==========================================
+        // MENU
+        // ==========================================
+        function renderMenu(category = 'all') {
+            currentCategory = category;
+            const grid = document.getElementById('menuGrid');
+            grid.innerHTML = '';
+
+            let filtered = category === 'all' 
+                ? MENU_ITEMS 
+                : MENU_ITEMS.filter(item => item.category === category);
+
+            // Apply search filter
+            if (searchQuery) {
+                filtered = filtered.filter(item => 
+                    item.name.toLowerCase().includes(searchQuery) || 
+                    item.description.toLowerCase().includes(searchQuery)
+                );
+            }
+
+            if (filtered.length === 0) {
+                grid.innerHTML = `
+                    <div style="grid-column: 1/-1; text-align: center; padding: 3rem; color: white;">
+                        <i class="fas fa-search" style="font-size: 3rem; margin-bottom: 1rem; opacity: 0.5;"></i>
+                        <p style="font-size: 1.2rem;">No items found</p>
+                        <p>Try a different search term or category</p>
+                    </div>
+                `;
+                return;
+            }
+
+            filtered.forEach((item, index) => {
+                const card = document.createElement('div');
+                card.className = 'menu-item';
+                card.style.animationDelay = (index * 0.05) + 's';
+
+                // Generate variant buttons
+                let variantButtons = '';
+                if (item.variants && item.variants.length > 1) {
+                    variantButtons = '<div class="variant-selector">';
+                    item.variants.forEach((variant, vIndex) => {
+                        const isActive = selectedVariants[item.id] === vIndex || (selectedVariants[item.id] === undefined && vIndex === 0);
+                        variantButtons += `<button class="variant-btn ${isActive ? 'active' : ''}" onclick="selectVariant(${item.id}, ${vIndex})">${variant.name}</button>`;
+                    });
+                    variantButtons += '</div>';
+                }
+
+                const selectedVariantIndex = selectedVariants[item.id] || 0;
+                const selectedPrice = item.variants[selectedVariantIndex].price;
+
+                // Check if it's a deal category - show simple card without image for deals
+                const isDeal = ['family-deal', 'fried-deal', 'midnight-deal'].includes(item.category);
+
+                if (isDeal) {
+                    // Simple deal card without image
+                    card.innerHTML = `
+                        <div class="menu-item-content" style="padding: 1.5rem;">
+                            <div class="menu-item-header">
+                                <div>
+                                    <h3>${item.name}</h3>
+                                    <span style="color: #999; font-size: 0.85rem; text-transform: capitalize;">
+                                        <i class="fas fa-tag" style="margin-right: 5px;"></i>${item.category.replace('-', ' ')}
+                                    </span>
+                                </div>
+                                <div class="price-container">
+                                    <div class="current-price" id="price-${item.id}">${formatPrice(selectedPrice)}</div>
+                                </div>
+                            </div>
+                            <p>${item.description}</p>
+                            ${variantButtons}
+                            <button class="add-to-cart" onclick="addToCart(${item.id})">
+                                <i class="fas fa-cart-plus"></i> Add to Cart
+                            </button>
+                        </div>
+                    `;
+                } else {
+                    // Normal card with image
+                    card.innerHTML = `
+                        <div class="menu-item-image">
+                            <img src="${item.image}" alt="${item.name}" onerror="this.src='https://via.placeholder.com/400x300/e74c3c/ffffff?text=${encodeURIComponent(item.name)}'">
+                        </div>
+                        <div class="menu-item-content">
+                            <div class="menu-item-header">
+                                <div>
+                                    <h3>${item.name}</h3>
+                                    <span style="color: #999; font-size: 0.85rem; text-transform: capitalize;">
+                                        <i class="fas fa-utensils" style="margin-right: 5px;"></i>${item.category.replace('-', ' ')}
+                                    </span>
+                                </div>
+                                <div class="price-container">
+                                    <div class="current-price" id="price-${item.id}">${formatPrice(selectedPrice)}</div>
+                                </div>
+                            </div>
+                            <p>${item.description}</p>
+                            ${variantButtons}
+                            <button class="add-to-cart" onclick="addToCart(${item.id})">
+                                <i class="fas fa-cart-plus"></i> Add to Cart
+                            </button>
+                        </div>
+                    `;
+                }
+
+                grid.appendChild(card);
+            });
+        }
+
+        function selectVariant(itemId, variantIndex) {
+            selectedVariants[itemId] = variantIndex;
+            const item = MENU_ITEMS.find(i => i.id === itemId);
+            const priceElement = document.getElementById(`price-${itemId}`);
+            if (priceElement && item) {
+                priceElement.textContent = formatPrice(item.variants[variantIndex].price);
+            }
+
+            const card = priceElement.closest('.menu-item');
+            const buttons = card.querySelectorAll('.variant-btn');
+            buttons.forEach((btn, idx) => {
+                btn.classList.toggle('active', idx === variantIndex);
+            });
+        }
+
+        function filterCategory(category) {
+            document.querySelectorAll('.category-btn').forEach(btn => {
+                btn.classList.remove('active');
+                const btnCategory = btn.getAttribute('onclick').match(/'([^']+)'/)[1];
+                if (btnCategory === category) {
+                    btn.classList.add('active');
+                }
+            });
+            renderMenu(category);
+            document.getElementById('menu').scrollIntoView({ behavior: 'smooth' });
+        }
+
+        // ==========================================
+        // CART FUNCTIONS
+        // ==========================================
+        function addToCart(itemId) {
+            const item = MENU_ITEMS.find(i => i.id === itemId);
+            const variantIndex = selectedVariants[itemId] || 0;
+            const variant = item.variants[variantIndex];
+            const cartItemId = itemId + '-' + variantIndex;
+
+            const existing = cart.find(c => c.cartId === cartItemId);
+
+            if (existing) {
+                existing.quantity++;
+            } else {
+                cart.push({
+                    cartId: cartItemId,
+                    id: item.id,
+                    name: item.name + (variant.name !== 'Regular' && variant.name !== 'Deal' ? ' (' + variant.name + ')' : ''),
+                    price: variant.price,
+                    quantity: 1,
+                    image: item.image
+                });
+            }
+
+            updateCartCount();
+            showViewCartButton();
+            showToast(item.name + ' added!', 'success');
+
+            const cartIcon = document.querySelector('.cart-icon');
+            cartIcon.style.transform = 'scale(1.3) rotate(10deg)';
+            setTimeout(() => cartIcon.style.transform = 'scale(1) rotate(0deg)', 300);
+        }
+
+        function updateCartCount() {
+            const count = cart.reduce((sum, item) => sum + item.quantity, 0);
+
+            const cartCount = document.getElementById('cartCount');
+            cartCount.textContent = count;
+            cartCount.style.display = count > 0 ? 'flex' : 'none';
+
+            document.getElementById('floatCartCount').textContent = count;
+
+            const floatBtn = document.getElementById('viewCartFloat');
+            if (count > 0) {
+                floatBtn.classList.add('show');
+            } else {
+                floatBtn.classList.remove('show');
+            }
+        }
+
+        function showViewCartButton() {
+            document.getElementById('viewCartFloat').classList.add('show');
+        }
+
+        function toggleCart() {
+            const sidebar = document.getElementById('cartSidebar');
+            const overlay = document.getElementById('overlay');
+
+            if (cartOpen) {
+                cartOpen = false;
+                sidebar.classList.remove('active');
+                overlay.classList.remove('active');
+                document.body.style.overflow = '';
+            } else {
+                cartOpen = true;
+                sidebar.classList.add('active');
+                overlay.classList.add('active');
+                document.body.style.overflow = 'hidden';
+                renderCart();
+            }
+        }
+
+        function renderCart() {
+            const container = document.getElementById('cartItems');
+            const footer = document.getElementById('cartFooter');
+
+            if (cart.length === 0) {
+                container.innerHTML = `
+                    <div class="empty-cart">
+                        <i class="fas fa-shopping-basket"></i>
+                        <p>Your cart is empty</p>
+                        <button class="cta-btn" onclick="toggleCart()" style="margin-top: 1rem; padding: 0.8rem 1.5rem; font-size: 0.9rem;">
+                            Browse Menu
+                        </button>
+                    </div>
+                `;
+                footer.style.display = 'none';
+                return;
+            }
+
+            container.innerHTML = cart.map(item => `
+                <div class="cart-item">
+                    <img src="${item.image}" class="cart-item-image" alt="${item.name}" onerror="this.src='https://via.placeholder.com/100/e74c3c/ffffff?text=${encodeURIComponent(item.name)}'">
+                    <div class="cart-item-details">
+                        <h4>${item.name}</h4>
+                        <div class="cart-item-price">${formatPrice(item.price * item.quantity)}</div>
+                        <div class="quantity-control">
+                            <button class="quantity-btn" onclick="updateQuantity('${item.cartId}', -1)">−</button>
+                            <span style="font-weight: 600; min-width: 30px; text-align: center;">${item.quantity}</span>
+                            <button class="quantity-btn" onclick="updateQuantity('${item.cartId}', 1)">+</button>
+                            <i class="fas fa-trash remove-item" onclick="removeFromCart('${item.cartId}')"></i>
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+
+            footer.style.display = 'block';
+            calculateBill();
+        }
+
+        function updateQuantity(cartId, change) {
+            const item = cart.find(c => c.cartId === cartId);
+            if (item) {
+                item.quantity += change;
+                if (item.quantity <= 0) {
+                    removeFromCart(cartId);
+                } else {
+                    renderCart();
+                    updateCartCount();
+                }
+            }
+        }
+
+        function removeFromCart(cartId) {
+            const item = cart.find(c => c.cartId === cartId);
+            cart = cart.filter(c => c.cartId !== cartId);
+            renderCart();
+            updateCartCount();
+            if (item) showToast(item.name + ' removed', 'success');
+        }
+
+        function calculateBill() {
+            let subtotal = cart.reduce((sum, item) => sum + (item.price * item.quantity), 0);
+
+            document.getElementById('subtotal').textContent = formatPrice(subtotal);
+            document.getElementById('totalAmount').textContent = formatPrice(subtotal);
+        }
+
+        // ==========================================
+        // BUILD ORDER MESSAGE
+        // ==========================================
+        function buildOrderMessage() {
+            let messageLines = [];
+            messageLines.push('*New Order from Supreme Pizza Heart* 🍕❤️');
+            messageLines.push('');
+            messageLines.push('*Order Details:*');
+            messageLines.push('==================');
+            messageLines.push('');
+
+            cart.forEach((item, index) => {
+                messageLines.push((index + 1) + '. ' + item.name);
+                messageLines.push('   Qty: ' + item.quantity);
+                messageLines.push('   Price: ' + formatPrice(item.price) + ' each');
+                messageLines.push('   Subtotal: ' + formatPrice(item.price * item.quantity));
+                messageLines.push('');
+            });
+
+            messageLines.push('==================');
+            messageLines.push('');
+
+            const subtotal = cart.reduce((sum, item) => sum + (item.price * item.quantity), 0);
+
+            messageLines.push('*Subtotal:* ' + formatPrice(subtotal));
+            messageLines.push('*Total:* ' + formatPrice(subtotal));
+            messageLines.push('');
+            messageLines.push('Please confirm my order. Thank you! 🙏');
+
+            return messageLines.join('\n');
+        }
+
+        // ==========================================
+        // WHATSAPP ORDER
+        // ==========================================
+        function placeOrder(platform) {
+            if (cart.length === 0) {
+                showToast('Cart is empty!', 'error');
+                return;
+            }
+
+            const message = buildOrderMessage();
+            const encodedMessage = encodeURIComponent(message);
+
+            let url = '';
+
+            if (platform === 'whatsapp') {
+                url = 'https://wa.me/' + WHATSAPP_NUMBER + '?text=' + encodedMessage;
+                window.open(url, '_blank');
+
+                cart = [];
+                updateCartCount();
+                toggleCart();
+                showToast('Order sent via WhatsApp!', 'success');
+            }
+        }
+
+        // ==========================================
+        // COPY ORDER
+        // ==========================================
+        function copyOrder() {
+            if (cart.length === 0) {
+                showToast('Cart is empty!', 'error');
+                return;
+            }
+
+            const message = buildOrderMessage();
+
+            navigator.clipboard.writeText(message).then(function() {
+                const btn = document.getElementById('copyBtn');
+                const btnText = document.getElementById('copyBtnText');
+
+                btn.classList.add('copied');
+                btnText.textContent = 'Copied! Now paste in Instagram';
+
+                showToast('Order copied! Paste it in Instagram DM', 'success');
+
+                setTimeout(() => {
+                    btn.classList.remove('copied');
+                    btnText.textContent = 'Copy Order Details';
+                }, 3000);
+
+            }).catch(function(err) {
+                const textArea = document.createElement('textarea');
+                textArea.value = message;
+                textArea.style.position = 'fixed';
+                textArea.style.left = '-9999px';
+                document.body.appendChild(textArea);
+                textArea.focus();
+                textArea.select();
+
+                try {
+                    document.execCommand('copy');
+                    const btn = document.getElementById('copyBtn');
+                    const btnText = document.getElementById('copyBtnText');
+                    btn.classList.add('copied');
+                    btnText.textContent = 'Copied! Now paste in Instagram';
+                    showToast('Order copied! Paste it in Instagram DM', 'success');
+
+                    setTimeout(() => {
+                        btn.classList.remove('copied');
+                        btnText.textContent = 'Copy Order Details';
+                    }, 3000);
+                } catch (err) {
+                    showToast('Failed to copy. Please copy manually.', 'error');
+                }
+
+                document.body.removeChild(textArea);
+            });
+        }
+
+        // ==========================================
+        // OPEN INSTAGRAM DM
+        // ==========================================
+        function openInstagram() {
+            if (cart.length === 0) {
+                showToast('Cart is empty!', 'error');
+                return;
+            }
+
+            const message = buildOrderMessage();
+
+            navigator.clipboard.writeText(message).then(function() {
+                showToast('Order copied! Opening Instagram...', 'success');
+
+                setTimeout(() => {
+                    window.location.href = 'instagram://user?username=' + INSTAGRAM_USERNAME;
+
+                    setTimeout(() => {
+                        window.open('https://www.instagram.com/' + INSTAGRAM_USERNAME, '_blank');
+                    }, 1000);
+                }, 800);
+
+            }).catch(function(err) {
+                window.open('https://www.instagram.com/' + INSTAGRAM_USERNAME, '_blank');
+            });
+        }
+
+        // ==========================================
+        // UTILITIES
+        // ==========================================
+        function showToast(message, type) {
+            const toast = document.getElementById('toast');
+            const icon = type === 'success' ? '<i class="fas fa-check-circle"></i>' : '<i class="fas fa-exclamation-circle"></i>';
+            toast.innerHTML = icon + ' ' + message;
+            toast.className = 'toast show ' + type;
+
+            setTimeout(() => {
+                toast.classList.remove('show');
+            }, 3000);
+        }
+
+        document.addEventListener('keydown', function(e) {
+            if (e.key === 'Escape') {
+                if (cartOpen) {
+                    toggleCart();
+                }
+                closeMobileMenu();
+            }
+        });
+
+        let lastTouchEnd = 0;
+        document.addEventListener('touchend', function(e) {
+            const now = Date.now();
+            if (now - lastTouchEnd <= 300) {
+                e.preventDefault();
+            }
+            lastTouchEnd = now;
+        }, false);
+    </script>
+</body>
+</html>
